@@ -1,5 +1,6 @@
 import React from 'react';
 import { Dashboard } from '../components/Dashboard';
+import { AvailabilityChat } from '../components/AvailabilityChat';
 import { TeamMember, Booking, SlotConfig } from '../types';
 import { Box } from '@mui/material';
 
@@ -43,6 +44,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         getAvailableBookies={getAvailableBookies}
         slotConfig={slotConfig}
       />
+      <AvailabilityChat />
     </Box>
   );
 };
