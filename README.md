@@ -66,6 +66,23 @@ You will need the following software installed on your machine:
 
 ---
 
+## Availability chatbot
+
+Sign in and select **Find free slots** on the dashboard. Ask, for example,
+`Find all common free slots for me and Riju.`, using the teammate's exact displayed
+name. The chatbot is read-only; book through the existing dashboard.
+
+The backend must enable `SPEEDBACK_AGENT_ENABLED=true` and configure `GEMINI_API_KEY`
+and a supported `GEMINI_MODEL`. Keep the Gemini key on the backend, never in this
+frontend. The chatbot uses the existing `REACT_APP_API_BASE_URL` (default:
+`http://localhost:8080/api`) and authenticated API client to POST `{ "message": "..." }`
+to `/agent/chat`.
+
+Messages remain visible when closing and reopening the chat but are not saved across
+page reloads or navigation away from the dashboard. Only the current message is sent
+to the backend, not chat history: include the teammate's name in each question.
+Backend errors appear in the chat; a disabled agent does not affect normal bookings.
+
 ## ⚙️ Available Scripts & Commands
 
 - **`yarn start`**: Runs the app in development mode.
